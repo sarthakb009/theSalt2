@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String    @id @default(cuid())
+  email            String?   @unique
+  phone            String?   @unique
+  phoneVerifiedAt  DateTime?
+  emailVerifiedAt  DateTime?
+  mfaMethod        String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  otpChallenges    OtpChallenge[]
+}
+
+model OtpChallenge {
+  id           String   @id @default(cuid())
+  userId       String
+  channel      String
+  destination  String
+  codeHash     String
+  codeSalt     String
+  expiresAt    DateTime
+  attempts     Int      @default(0)
+  maxAttempts  Int      @default(5)
+  verifiedAt   DateTime?
+  createdIp    String?
+  deviceId     String?
+  sessionId    String?
+  riskScore    Int?     @default(0)
+  createdAt    DateTime @default(now())
+  resendCount  Int      @default(0)
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, channel])
+}
+
+model OutboxEvent {
+  id          String   @id @default(cuid())
+  eventId     String   @unique
+  eventType   String
+  payload     String
+  routingKey  String
+  publishedAt DateTime?
+  createdAt   DateTime @default(now())
+}
+
+model HotItem {
+  id        String   @id @default(cuid())
+  name      String
+  count     Int      @default(0)
+  version   Int      @default(0)
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+}
+

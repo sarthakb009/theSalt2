@@ -1,0 +1,49 @@
+OTP security: how attackers bypass it, and a practical design that holds up (API + DB)
+
+Question: What are common bypass techniques, and how do we design an OTP system to mitigate them?
+
+1) How attackers try to beat OTP
+- Brute-force: Rapid guessing or distributing attempts across many IPs/devices.
+- Enumeration: Error messages or timing reveal whether a user/code exists or is expired.
+- Replay: Reusing old codes if they aren’t one-time and auto-expiring.
+- Interception: SIM-swap, email takeover, or real-time phishing relaying the code.
+- Resend spam: Flooding resends to probe limits or overwhelm the user.
+- Session/race: Verifying from another device/session, or racing the victim.
+- Weak crypto: Predictable codes, plaintext storage, or non-constant-time comparisons.
+- Context pivot: Using a login OTP to authorize a different action (e.g., payout).
+
+2) A secure OTP design (API + DB)
+- Codes
+  - Generate crypto-random 6–8 digits; 2–3 minute TTL; one-time use.
+  - Never log or return the code after generation.
+- Bindings
+  - Bind the code to purpose and context (e.g., operationId/amount) and to sessionId/deviceId.
+- Storage
+  - Store `HMAC(salt:code, pepper)`. Use a per-record salt and a server-held pepper.
+  - Compare in constant time to prevent timing leaks.
+- Attempts and lockouts
+  - Track `attempts` and `maxAttempts`; lock or cool down after failures.
+- Concurrency
+  - Only one active challenge per `(user, channel, destination, purpose)`. Invalidate others on success/new request.
+- Request endpoint
+  - Require auth for sensitive flows; apply rate limits across user, destination, device, and IP.
+  - Implement resend backoff; always return a generic 200 (don’t confirm existence).
+  - Send out-of-band via a background queue.
+- Verify endpoint
+  - Check TTL and lock states; enforce bindings; constant-time compare.
+  - On success, mark verified and expire others in a single transaction; make the operation idempotent.
+- Monitoring
+  - Structured security logs (exclude OTP); alert on spikes; dashboards for success/failure, resend, geo/device patterns.
+- Secrets and operations
+  - Keep pepper in a secret manager with rotation; test timing and rate-limit paths.
+
+3) DB schema notes (Prisma-style)
+- Add to `OtpChallenge`: `purpose`, `contextHash`, `pepperVersion`, `lastAttemptAt`, `lockedUntil`, `cooldownUntil`, `userAgentHash`, `lastSentAt`, `originCountry`, `ipAsn`.
+- Add unique index for active challenge across `(userId, channel, destination, purpose)` and supporting indexes for `verifiedAt` / `expiresAt` queries.
+
+4) What to add next in `thesalt2`
+- Enforce authenticated requests; remove demo user upsert in request route.
+- Add multi-key rate limits and resend backoff; unique active-challenge constraint.
+- Add `purpose`/`contextHash` and `pepperVersion` fields and use them end-to-end.
+- Move sending to a background queue and keep responses generic.
+

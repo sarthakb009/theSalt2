@@ -1,0 +1,42 @@
+Design: all services reliably receive user registration events, independently
+
+Goal: Your Node.js app publishes `user.registered`. Email, analytics, and audit must each receive it, even if others are down or slow.
+
+1) Exchange and routing
+- Create a durable topic exchange, e.g., `user.events`.
+- Publish `user.registered` with delivery-mode persistent and use publisher confirms.
+
+2) One queue per service (fan-out via bindings)
+- Declare one durable queue per consumer service:
+  - `email.user-registration`
+  - `analytics.user-registration`
+  - `audit.user-registration`
+- Bind each queue to the `user.events` exchange with routing key `user.registered`.
+- Each service consumes only its queue, so they scale and fail independently.
+
+3) Producer reliability (Outbox pattern)
+- On user creation (in the same DB transaction), insert an `OutboxEvent` row with eventId and payload.
+- A relay process reads new outbox rows, publishes to RabbitMQ with confirms, then marks the row `publishedAt` when confirmed.
+- If publish fails, the row remains and will be retried until successful.
+
+4) At-least-once delivery to consumers
+- Use persistent messages and durable queues.
+- Consumers ack only after successful processing.
+- Set prefetch (QoS) per consumer to control concurrency and avoid overload.
+- Make consumers idempotent: dedupe by `eventId` (store processed ids) to handle redeliveries.
+
+5) Failure handling and recovery
+- On connection/channel errors: reconnect and re-declare exchange, queues, and bindings.
+- Use dead-letter queues (DLQs) for poison messages and alert on DLQ volume.
+- Add retry with backoff in consumers for transient errors.
+
+6) Observability
+- Track publish confirms, consumer acks, lag/backlog, redeliveries, and DLQ counts. Build dashboards and alerts.
+
+7) Security and operations
+- Use vhosts and least-privilege credentials; enable TLS if available.
+- Version event schemas; validate payloads in producer and consumers.
+
+Mapped to `thesalt2`
+- Already: topic exchange, durable queues, prefetch, separate consumers, outbox + confirm relay.
+- Add: idempotency by `eventId` in consumers, DLQs and alerts, reconnect/resilience logic, and telemetry.

@@ -1,0 +1,412 @@
+
+> thesalt2@1.0.0 dev
+> next dev -p 3030
+
+  ▲ Next.js 14.2.31
+  - Local:        http://localhost:3030
+  - Environments: .env
+  - Experiments (use with caution):
+    · typedRoutes
+
+ ✓ Starting...
+ ✓ Ready in 1988ms
+ ○ Compiling /api/otp/request ...
+ ✓ Compiled /api/otp/request in 680ms (70 modules)
+[DEV-OTP] Send 237148 to sms:9999999999
+ POST /api/otp/request 200 in 1507ms
+ ✓ Compiled /api/otp/verify in 148ms (72 modules)
+ POST /api/otp/verify 200 in 198ms
+[DEV-OTP] Send 728105 to sms:9999999999
+ POST /api/otp/request 200 in 27ms
+ POST /api/otp/verify 200 in 24ms
+[DEV-OTP] Send 511689 to sms:9999999999
+ POST /api/otp/request 200 in 40ms
+ POST /api/otp/verify 200 in 31ms
+ ○ Compiling /concurrency ...
+ ✓ Compiled /concurrency in 4.2s (2419 modules)
+ ✓ Compiled /api/concurrency/update in 269ms (1252 modules)
+ ⨯ PrismaClientKnownRequestError: 
+Invalid `prisma.hotItem.create()` invocation:
+
+
+Unique constraint failed on the fields: (`id`)
+    at $n.handleRequestError (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/@prisma/client/runtime/library.js:121:7315)
+    at $n.handleAndLogRequestError (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/@prisma/client/runtime/library.js:121:6623)
+    at $n.request (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/@prisma/client/runtime/library.js:121:6307)
+    at async l (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/@prisma/client/runtime/library.js:130:9633)
+    at async POST (webpack-internal:///(rsc)/./src/app/api/concurrency/update/route.ts:33:20)
+    at async /Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:57228
+    at async eT.execute (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:46851)
+    at async eT.handle (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:58760)
+    at async doRender (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:1366:42)
+    at async cacheEntry.responseCache.get.routeKind (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:1588:28)
+    at async DevServer.renderToResponseWithComponentsImpl (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:1496:28)
+    at async DevServer.renderPageComponent (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:1924:24)
+    at async DevServer.renderToResponseImpl (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:1962:32)
+    at async DevServer.pipeImpl (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:922:25)
+    at async NextNodeServer.handleCatchallRenderRequest (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/next-server.js:272:17)
+    at async DevServer.handleRequestImpl (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:818:17)
+    at async /Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/dev/next-dev-server.js:339:20
+    at async Span.traceAsyncFn (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/trace/trace.js:154:20)
+    at async DevServer.handleRequest (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/dev/next-dev-server.js:336:24)
+    at async invokeRender (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/lib/router-server.js:179:21)
+    at async handleRequest (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/lib/router-server.js:359:24)
+    at async requestHandlerImpl (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/lib/router-server.js:383:13)
+    at async Server.requestListener (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/lib/start-server.js:141:13) {
+  code: 'P2002',
+  clientVersion: '5.22.0',
+  meta: { modelName: 'HotItem', target: [ 'id' ] }
+}
+ POST /api/concurrency/update 500 in 361ms
+ ⨯ PrismaClientKnownRequestError: 
+Invalid `prisma.hotItem.create()` invocation:
+
+
+Unique constraint failed on the fields: (`id`)
+    at $n.handleRequestError (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/@prisma/client/runtime/library.js:121:7315)
+    at $n.handleAndLogRequestError (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/@prisma/client/runtime/library.js:121:6623)
+    at $n.request (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/@prisma/client/runtime/library.js:121:6307)
+    at async l (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/@prisma/client/runtime/library.js:130:9633)
+    at async POST (webpack-internal:///(rsc)/./src/app/api/concurrency/update/route.ts:33:20)
+    at async /Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:57228
+    at async eT.execute (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:46851)
+    at async eT.handle (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:58760)
+    at async doRender (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:1366:42)
+    at async cacheEntry.responseCache.get.routeKind (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:1588:28)
+    at async DevServer.renderToResponseWithComponentsImpl (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:1496:28)
+    at async DevServer.renderPageComponent (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:1924:24)
+    at async DevServer.renderToResponseImpl (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:1962:32)
+    at async DevServer.pipeImpl (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:922:25)
+    at async NextNodeServer.handleCatchallRenderRequest (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/next-server.js:272:17)
+    at async DevServer.handleRequestImpl (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:818:17)
+    at async /Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/dev/next-dev-server.js:339:20
+    at async Span.traceAsyncFn (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/trace/trace.js:154:20)
+    at async DevServer.handleRequest (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/dev/next-dev-server.js:336:24)
+    at async invokeRender (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/lib/router-server.js:179:21)
+    at async handleRequest (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/lib/router-server.js:359:24)
+    at async requestHandlerImpl (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/lib/router-server.js:383:13)
+    at async Server.requestListener (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/lib/start-server.js:141:13) {
+  code: 'P2002',
+  clientVersion: '5.22.0',
+  meta: { modelName: 'HotItem', target: [ 'id' ] }
+}
+ POST /api/concurrency/update 500 in 361ms
+ ⨯ PrismaClientKnownRequestError: 
+Invalid `prisma.hotItem.create()` invocation:
+
+
+Unique constraint failed on the fields: (`id`)
+    at $n.handleRequestError (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/@prisma/client/runtime/library.js:121:7315)
+    at $n.handleAndLogRequestError (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/@prisma/client/runtime/library.js:121:6623)
+    at $n.request (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/@prisma/client/runtime/library.js:121:6307)
+    at async l (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/@prisma/client/runtime/library.js:130:9633)
+    at async POST (webpack-internal:///(rsc)/./src/app/api/concurrency/update/route.ts:33:20)
+    at async /Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:57228
+    at async eT.execute (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:46851)
+    at async eT.handle (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:58760)
+    at async doRender (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:1366:42)
+    at async cacheEntry.responseCache.get.routeKind (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:1588:28)
+    at async DevServer.renderToResponseWithComponentsImpl (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:1496:28)
+    at async DevServer.renderPageComponent (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:1924:24)
+    at async DevServer.renderToResponseImpl (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:1962:32)
+    at async DevServer.pipeImpl (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:922:25)
+    at async NextNodeServer.handleCatchallRenderRequest (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/next-server.js:272:17)
+    at async DevServer.handleRequestImpl (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:818:17)
+    at async /Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/dev/next-dev-server.js:339:20
+    at async Span.traceAsyncFn (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/trace/trace.js:154:20)
+    at async DevServer.handleRequest (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/dev/next-dev-server.js:336:24)
+    at async invokeRender (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/lib/router-server.js:179:21)
+    at async handleRequest (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/lib/router-server.js:359:24)
+    at async requestHandlerImpl (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/lib/router-server.js:383:13)
+    at async Server.requestListener (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/lib/start-server.js:141:13) {
+  code: 'P2002',
+  clientVersion: '5.22.0',
+  meta: { modelName: 'HotItem', target: [ 'id' ] }
+}
+ POST /api/concurrency/update 500 in 369ms
+ ⨯ PrismaClientKnownRequestError: 
+Invalid `prisma.hotItem.create()` invocation:
+
+
+Unique constraint failed on the fields: (`id`)
+    at $n.handleRequestError (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/@prisma/client/runtime/library.js:121:7315)
+    at $n.handleAndLogRequestError (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/@prisma/client/runtime/library.js:121:6623)
+    at $n.request (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/@prisma/client/runtime/library.js:121:6307)
+    at async l (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/@prisma/client/runtime/library.js:130:9633)
+    at async POST (webpack-internal:///(rsc)/./src/app/api/concurrency/update/route.ts:33:20)
+    at async /Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:57228
+    at async eT.execute (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:46851)
+    at async eT.handle (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:58760)
+    at async doRender (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:1366:42)
+    at async cacheEntry.responseCache.get.routeKind (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:1588:28)
+    at async DevServer.renderToResponseWithComponentsImpl (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:1496:28)
+    at async DevServer.renderPageComponent (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:1924:24)
+    at async DevServer.renderToResponseImpl (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:1962:32)
+    at async DevServer.pipeImpl (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:922:25)
+    at async NextNodeServer.handleCatchallRenderRequest (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/next-server.js:272:17)
+    at async DevServer.handleRequestImpl (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:818:17)
+    at async /Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/dev/next-dev-server.js:339:20
+    at async Span.traceAsyncFn (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/trace/trace.js:154:20)
+    at async DevServer.handleRequest (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/dev/next-dev-server.js:336:24)
+    at async invokeRender (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/lib/router-server.js:179:21)
+    at async handleRequest (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/lib/router-server.js:359:24)
+    at async requestHandlerImpl (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/lib/router-server.js:383:13)
+    at async Server.requestListener (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/lib/start-server.js:141:13) {
+  code: 'P2002',
+  clientVersion: '5.22.0',
+  meta: { modelName: 'HotItem', target: [ 'id' ] }
+}
+ POST /api/concurrency/update 500 in 368ms
+ POST /api/concurrency/update 200 in 370ms
+ ⨯ PrismaClientKnownRequestError: 
+Invalid `prisma.hotItem.create()` invocation:
+
+
+Unique constraint failed on the fields: (`id`)
+    at $n.handleRequestError (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/@prisma/client/runtime/library.js:121:7315)
+    at $n.handleAndLogRequestError (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/@prisma/client/runtime/library.js:121:6623)
+    at $n.request (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/@prisma/client/runtime/library.js:121:6307)
+    at async l (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/@prisma/client/runtime/library.js:130:9633)
+    at async POST (webpack-internal:///(rsc)/./src/app/api/concurrency/update/route.ts:33:20)
+    at async /Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:57228
+    at async eT.execute (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:46851)
+    at async eT.handle (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-route.runtime.dev.js:6:58760)
+    at async doRender (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:1366:42)
+    at async cacheEntry.responseCache.get.routeKind (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:1588:28)
+    at async DevServer.renderToResponseWithComponentsImpl (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:1496:28)
+    at async DevServer.renderPageComponent (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:1924:24)
+    at async DevServer.renderToResponseImpl (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:1962:32)
+    at async DevServer.pipeImpl (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:922:25)
+    at async NextNodeServer.handleCatchallRenderRequest (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/next-server.js:272:17)
+    at async DevServer.handleRequestImpl (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/base-server.js:818:17)
+    at async /Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/dev/next-dev-server.js:339:20
+    at async Span.traceAsyncFn (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/trace/trace.js:154:20)
+    at async DevServer.handleRequest (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/dev/next-dev-server.js:336:24)
+    at async invokeRender (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/lib/router-server.js:179:21)
+    at async handleRequest (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/lib/router-server.js:359:24)
+    at async requestHandlerImpl (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/lib/router-server.js:383:13)
+    at async Server.requestListener (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/server/lib/start-server.js:141:13) {
+  code: 'P2002',
+  clientVersion: '5.22.0',
+  meta: { modelName: 'HotItem', target: [ 'id' ] }
+}
+ POST /api/concurrency/update 500 in 374ms
+ POST /api/concurrency/update 200 in 15ms
+ POST /api/concurrency/update 200 in 7ms
+ POST /api/concurrency/update 200 in 30ms
+ POST /api/concurrency/update 200 in 35ms
+ POST /api/concurrency/update 200 in 11ms
+ POST /api/concurrency/update 200 in 12ms
+ POST /api/concurrency/update 200 in 9ms
+ POST /api/concurrency/update 200 in 15ms
+ POST /api/concurrency/update 200 in 56ms
+ POST /api/concurrency/update 200 in 11ms
+ POST /api/concurrency/update 200 in 63ms
+ POST /api/concurrency/update 200 in 21ms
+ POST /api/concurrency/update 200 in 19ms
+ POST /api/concurrency/update 200 in 19ms
+ POST /api/concurrency/update 200 in 11ms
+ POST /api/concurrency/update 200 in 26ms
+ POST /api/concurrency/update 200 in 90ms
+ POST /api/concurrency/update 200 in 21ms
+ POST /api/concurrency/update 200 in 21ms
+ POST /api/concurrency/update 200 in 21ms
+ POST /api/concurrency/update 200 in 21ms
+ POST /api/concurrency/update 200 in 55ms
+ POST /api/concurrency/update 200 in 15ms
+ POST /api/concurrency/update 200 in 27ms
+ POST /api/concurrency/update 200 in 18ms
+ POST /api/concurrency/update 200 in 14ms
+ POST /api/concurrency/update 200 in 15ms
+ POST /api/concurrency/update 200 in 59ms
+ POST /api/concurrency/update 200 in 17ms
+ POST /api/concurrency/update 200 in 33ms
+ POST /api/concurrency/update 200 in 18ms
+ POST /api/concurrency/update 200 in 18ms
+ POST /api/concurrency/update 200 in 20ms
+ POST /api/concurrency/update 200 in 12ms
+ POST /api/concurrency/update 200 in 18ms
+ POST /api/concurrency/update 200 in 31ms
+ POST /api/concurrency/update 200 in 14ms
+ POST /api/concurrency/update 200 in 19ms
+ POST /api/concurrency/update 200 in 17ms
+ POST /api/concurrency/update 200 in 17ms
+ POST /api/concurrency/update 200 in 11ms
+ POST /api/concurrency/update 200 in 86ms
+ POST /api/concurrency/update 200 in 79ms
+ POST /api/concurrency/update 200 in 53ms
+ POST /api/concurrency/update 200 in 9ms
+ POST /api/concurrency/update 200 in 11ms
+ ○ Compiling /events ...
+ ✓ Compiled /events in 543ms (2467 modules)
+ ✓ Compiled /api/events/register in 174ms (1261 modules)
+ POST /api/events/register 200 in 214ms
+ POST /api/concurrency/update 200 in 35ms
+ ✓ Compiled in 1031ms (1211 modules)
+ ✓ Compiled in 564ms (1211 modules)
+ ✓ Compiled in 203ms (1211 modules)
+ ✓ Compiled in 363ms (1211 modules)
+ ✓ Compiled in 281ms (1211 modules)
+ ✓ Compiled in 353ms (1211 modules)
+ ✓ Compiled in 1083ms (1212 modules)
+ ✓ Compiled in 154ms (1212 modules)
+ ✓ Compiled in 471ms (1212 modules)
+ ○ Compiling / ...
+ ⚠ ./src/app/components/GradientBg.tsx
+Attempted import error: 'keyframes' is not exported from '@chakra-ui/react' (imported as 'keyframes').
+
+Import trace for requested module:
+./src/app/components/GradientBg.tsx
+./src/app/ClientLayout.tsx
+
+./src/app/components/GradientBg.tsx
+Attempted import error: 'keyframes' is not exported from '@chakra-ui/react' (imported as 'keyframes').
+
+Import trace for requested module:
+./src/app/components/GradientBg.tsx
+./src/app/ClientLayout.tsx
+motion() is deprecated. Use motion.create() instead.
+Using kebab-case for css properties in objects is not supported. Did you mean .chakraUiDark &:not([dataTheme]),[dataTheme=dark] &:not([dataTheme]),&[dataTheme=dark]?
+ ⨯ src/app/components/GradientBg.tsx (5:25) @ eval
+ ⨯ TypeError: (0 , _chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.keyframes) is not a function
+    at eval (./src/app/components/GradientBg.tsx:12:74)
+    at (ssr)/./src/app/components/GradientBg.tsx (/Users/sarthak/Downloads/theSalt/thesalt2/.next/server/app/page.js:118:1)
+    at __webpack_require__ (/Users/sarthak/Downloads/theSalt/thesalt2/.next/server/webpack-runtime.js:33:42)
+    at eval (./src/app/ClientLayout.tsx:14:80)
+    at (ssr)/./src/app/ClientLayout.tsx (/Users/sarthak/Downloads/theSalt/thesalt2/.next/server/app/page.js:107:1)
+    at Object.__webpack_require__ [as require] (/Users/sarthak/Downloads/theSalt/thesalt2/.next/server/webpack-runtime.js:33:42)
+digest: "2503435741"
+[0m [90m 3 |[39m [36mimport[39m { [33mBox[39m[33m,[39m keyframes[33m,[39m useColorModeValue } [36mfrom[39m [32m"@chakra-ui/react"[39m[33m;[39m[0m
+[0m [90m 4 |[39m[0m
+[0m[31m[1m>[22m[39m[90m 5 |[39m [36mconst[39m float [33m=[39m keyframes[32m`[39m[0m
+[0m [90m   |[39m                         [31m[1m^[22m[39m[0m
+[0m [90m 6 |[39m [32m  0% { transform: translateY(0px) translateX(0px); }[39m[0m
+[0m [90m 7 |[39m [32m  50% { transform: translateY(-10px) translateX(6px); }[39m[0m
+[0m [90m 8 |[39m [32m  100% { transform: translateY(0px) translateX(0px); }[39m[0m
+ GET / 500 in 4298ms
+ ⚠ ./src/app/components/GradientBg.tsx
+Attempted import error: 'keyframes' is not exported from '@chakra-ui/react' (imported as 'keyframes').
+
+Import trace for requested module:
+./src/app/components/GradientBg.tsx
+./src/app/ClientLayout.tsx
+
+./src/app/components/GradientBg.tsx
+Attempted import error: 'keyframes' is not exported from '@chakra-ui/react' (imported as 'keyframes').
+
+Import trace for requested module:
+./src/app/components/GradientBg.tsx
+./src/app/ClientLayout.tsx
+ ⚠ ./src/app/components/GradientBg.tsx
+Attempted import error: 'keyframes' is not exported from '@chakra-ui/react' (imported as 'keyframes').
+
+Import trace for requested module:
+./src/app/components/GradientBg.tsx
+./src/app/ClientLayout.tsx
+
+./src/app/components/GradientBg.tsx
+Attempted import error: 'keyframes' is not exported from '@chakra-ui/react' (imported as 'keyframes').
+
+Import trace for requested module:
+./src/app/components/GradientBg.tsx
+./src/app/ClientLayout.tsx
+Using kebab-case for css properties in objects is not supported. Did you mean .chakraUiDark &:not([dataTheme]),[dataTheme=dark] &:not([dataTheme]),&[dataTheme=dark]?
+ ⨯ src/app/components/GradientBg.tsx (5:25) @ eval
+ ⨯ TypeError: (0 , _chakra_ui_react__WEBPACK_IMPORTED_MODULE_1__.keyframes) is not a function
+    at eval (./src/app/components/GradientBg.tsx:12:74)
+    at (ssr)/./src/app/components/GradientBg.tsx (/Users/sarthak/Downloads/theSalt/thesalt2/.next/server/app/_not-found/page.js:108:1)
+    at __webpack_require__ (/Users/sarthak/Downloads/theSalt/thesalt2/.next/server/webpack-runtime.js:33:42)
+    at eval (./src/app/ClientLayout.tsx:14:80)
+    at (ssr)/./src/app/ClientLayout.tsx (/Users/sarthak/Downloads/theSalt/thesalt2/.next/server/app/_not-found/page.js:97:1)
+    at Object.__webpack_require__ [as require] (/Users/sarthak/Downloads/theSalt/thesalt2/.next/server/webpack-runtime.js:33:42)
+digest: "3967056580"
+[0m [90m 3 |[39m [36mimport[39m { [33mBox[39m[33m,[39m keyframes[33m,[39m useColorModeValue } [36mfrom[39m [32m"@chakra-ui/react"[39m[33m;[39m[0m
+[0m [90m 4 |[39m[0m
+[0m[31m[1m>[22m[39m[90m 5 |[39m [36mconst[39m float [33m=[39m keyframes[32m`[39m[0m
+[0m [90m   |[39m                         [31m[1m^[22m[39m[0m
+[0m [90m 6 |[39m [32m  0% { transform: translateY(0px) translateX(0px); }[39m[0m
+[0m [90m 7 |[39m [32m  50% { transform: translateY(-10px) translateX(6px); }[39m[0m
+[0m [90m 8 |[39m [32m  100% { transform: translateY(0px) translateX(0px); }[39m[0m
+ GET /.well-known/appspecific/com.chrome.devtools.json 404 in 711ms
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled /_not-found in 831ms (2885 modules)
+motion() is deprecated. Use motion.create() instead.
+Using kebab-case for css properties in objects is not supported. Did you mean .chakraUiDark &:not([dataTheme]),[dataTheme=dark] &:not([dataTheme]),&[dataTheme=dark]?
+Warning: React.jsx: type is invalid -- expected a string (for built-in components) or a class/function (for composite components) but got: object. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+    at ClientLayout (webpack-internal:///(ssr)/./src/app/ClientLayout.tsx:22:25)
+    at Lazy
+    at EnvironmentProvider (webpack-internal:///(ssr)/./node_modules/@chakra-ui/react/dist/esm/env/env.mjs:32:13)
+    at ColorModeProvider2 (webpack-internal:///(ssr)/./node_modules/@chakra-ui/react/dist/esm/color-mode/color-mode-provider.mjs:27:13)
+    at ThemeProvider (webpack-internal:///(ssr)/./node_modules/@emotion/react/dist/emotion-element-782f682d.development.esm.js:121:50)
+    at ThemeProvider (webpack-internal:///(ssr)/./node_modules/@chakra-ui/react/dist/esm/system/providers.mjs:27:13)
+    at Provider (webpack-internal:///(ssr)/./node_modules/@chakra-ui/react/dist/esm/provider/provider.mjs:18:13)
+    at ChakraProvider (webpack-internal:///(ssr)/./node_modules/@chakra-ui/react/dist/esm/provider/create-provider.mjs:12:38)
+    at Providers (webpack-internal:///(ssr)/./src/app/providers.tsx:49:22)
+    at Lazy
+    at body
+    at html
+    at RedirectErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:73:9)
+    at RedirectBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/redirect-boundary.js:81:11)
+    at ReactDevOverlay (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/react-dev-overlay/app/ReactDevOverlay.js:87:9)
+    at HotReload (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/react-dev-overlay/app/hot-reloader-client.js:322:11)
+    at Router (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/app-router.js:202:11)
+    at ErrorBoundaryHandler (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:112:9)
+    at ErrorBoundary (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/error-boundary.js:158:11)
+    at AppRouter (webpack-internal:///(ssr)/./node_modules/next/dist/client/components/app-router.js:564:13)
+    at Lazy
+    at r6 (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:39:19179)
+    at r6 (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:39:19179)
+    at ServerInsertedHTMLProvider (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:39:24963)
+ ⨯ Internal error: Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: object. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+    at aw (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:46775)
+    at a_ (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:49776)
+    at aj (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:53793)
+    at aC (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:52874)
+    at a_ (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:50095)
+    at aj (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:53793)
+    at /Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:42336
+    at aw (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:42822)
+    at a_ (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:49776)
+    at aj (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:53793)
+    at aC (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:52874)
+    at a_ (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:50095)
+    at aw (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:42922)
+    at a_ (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:49776)
+    at aw (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:45321)
+    at a_ (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:49776)
+    at ab (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:11808)
+    at /Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:16871
+    at aw (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:16908)
+    at a_ (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:49776)
+    at ab (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:11808)
+    at aw (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:44769)
+    at a_ (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:49776)
+    at ab (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:11808)
+    at /Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:16871
+    at aw (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:16908)
+    at aw (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:46505)
+    at a_ (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:49776)
+    at aj (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:53793)
+    at aC (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:52874)
+    at a_ (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:50095)
+    at aw (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:45321)
+    at a_ (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:49776)
+    at aj (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:53793)
+    at aC (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:52874)
+    at a_ (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:50095)
+    at aj (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:53793)
+    at aC (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:52874)
+    at a_ (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:50095)
+    at aw (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:45321)
+    at a_ (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:49776)
+    at ab (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:11808)
+    at /Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:16871
+    at aw (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:16908)
+    at a_ (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:49776)
+    at aj (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:53793)
+    at aC (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:52874)
+    at a_ (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:50095)
+    at aw (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:45321)
+    at a_ (/Users/sarthak/Downloads/theSalt/thesalt2/node_modules/next/dist/compiled/next-server/app-page.runtime.dev.js:35:49776)
+digest: "2405689137"
+ GET / 500 in 863ms

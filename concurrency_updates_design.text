@@ -1,0 +1,78 @@
+Handling 1000 concurrent updates in Node.js + MySQL: a practical guide
+
+Goal: When many users update the same row at the same time, ensure each request is applied correctly and data integrity is preserved.
+
+1) Model your row for concurrency
+- Add a `version INT NOT NULL DEFAULT 0` column (or use a monotonic `updated_at` if preferred).
+- Create an index on `(id, version)`. Keep the “hot” row lean so updates are fast.
+
+2) Default strategy: Optimistic Concurrency Control (OCC)
+Use OCC for general field updates where you compute new values from the current row state.
+
+- Step 1: Read minimally
+  - Select only what you need plus `id` and `version`.
+    Example: `SELECT id, version, field_a, field_b FROM table WHERE id = ?`.
+
+- Step 2: Compute desired changes in your app
+  - Derive new values for `field_a`, `field_b`, etc.
+
+- Step 3: Attempt a single-row atomic update guarded by version
+  - This prevents lost updates without holding long locks.
+```
+UPDATE table
+SET field_a = ?, field_b = ?, version = version + 1
+WHERE id = ? AND version = ?;
+```
+
+- Step 4: Handle conflicts
+  - If `affectedRows = 0`, someone updated the row first → conflict.
+  - Retry with exponential backoff + jitter (3–5 attempts). If still failing, return 409 Conflict.
+
+- Step 5: Return the updated row (optional but user-friendly)
+  - Re-read or compute the final state to return.
+
+3) Fast path for simple counters
+- For pure increments/decrements, skip the read and use a single atomic update:
+```
+UPDATE table SET counter = counter + ? WHERE id = ?;
+```
+
+4) Fallback for extreme hotspots: short locking transaction
+- When contention is very high and OCC retries churn, lock briefly and update quickly.
+- Steps:
+  1. Begin a transaction.
+  2. `SELECT id FROM table WHERE id = ? FOR UPDATE` (select the smallest payload possible).
+  3. `UPDATE ...` the necessary fields.
+  4. Commit immediately.
+- Configure a short lock wait timeout. On deadlock/timeout, back off with jitter and retry a few times.
+
+5) Idempotency for duplicate/retried requests
+- Require an `Idempotency-Key` header per logical request.
+- Store `(key, userId, requestHash, result)` exactly once (unique constraint on key).
+- If the same key is seen again, return the stored result instead of reapplying the update.
+
+6) Error handling and retry policy
+- Catch MySQL `ER_LOCK_DEADLOCK` and `ER_LOCK_WAIT_TIMEOUT`.
+- Use exponential backoff + jitter. Cap attempts to protect the database.
+- Return appropriate status codes when retries are exhausted: 409 (conflict), 429 (too many requests), or 503 (temporary overload) depending on context.
+
+7) Isolation level
+- Use InnoDB with Read Committed or Repeatable Read. Avoid Serializable unless strictly necessary.
+
+8) Side effects and messaging
+- Use a transactional outbox: write side-effect events (emails, notifications) to an `outbox` table in the same transaction; a worker publishes them.
+- Make consumers idempotent (dedupe by event ID).
+
+9) Smoothing under heavy contention
+- Rate-limit per key/user.
+- Queue or batch deltas for very hot counters to reduce write pressure.
+
+10) Observability
+- Track: version conflicts, retry counts, lock waits, deadlocks, latency. Alert on spikes.
+
+11) In this repo: what exists vs. what to add
+- OCC with `version` is already present.
+- Add a code path for atomic counter updates.
+- Implement idempotency-key storage and lookup.
+- Add deadlock/timeout handling with backoff and jitter.
+- Optionally add a short `SELECT ... FOR UPDATE` path for hotspots.

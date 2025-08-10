@@ -1,0 +1,46 @@
+{
+  "name": "thesalt2",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3030",
+    "build": "next build",
+    "start": "next start -p 3030",
+    "lint": "eslint .",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:use-sqlite": "export DATABASE_URL=\"file:./dev.db\" && cp prisma/schema.sqlite.prisma prisma/schema.prisma && prisma generate && prisma migrate dev --name init",
+    "worker:relay": "ts-node --transpile-only workers/relay.ts",
+    "worker:email": "ts-node --transpile-only workers/consumer-email.ts",
+    "worker:analytics": "ts-node --transpile-only workers/consumer-analytics.ts",
+    "worker:audit": "ts-node --transpile-only workers/consumer-audit.ts"
+  },
+  "dependencies": {
+    "@chakra-ui/icons": "^2.2.4",
+    "@chakra-ui/react": "^2.8.2",
+    "@emotion/react": "^11.13.3",
+    "@emotion/styled": "^11.13.0",
+    "@prisma/client": "^5.16.2",
+    "amqplib": "^0.10.4",
+    "framer-motion": "^11.2.10",
+    "jsonwebtoken": "^9.0.2",
+    "lodash": "^4.17.21",
+    "nanoid": "^5.0.7",
+    "next": "^14.2.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@netlify/plugin-nextjs": "^5.12.0",
+    "@types/amqplib": "^0.10.7",
+    "@types/node": "^20.14.12",
+    "@types/react": "^18.2.66",
+    "@types/react-dom": "^18.2.22",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "^14.2.5",
+    "prisma": "^5.16.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.4"
+  }
+}
